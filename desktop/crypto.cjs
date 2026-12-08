@@ -9,15 +9,16 @@
 //   catalog  = gameKey wrapped with AES-GCM(HMAC(siteKey, "nxp/wrap"))
 //
 // The site key lives only in the desktop app's main process, never in the page.
-// To use your own, replace SITE_KEY below (any 32 random bytes, base64), then rebuild
-// the content AND the installer: games packed with one key can't be opened with another.
+// It is never committed: `npm run build` writes desktop/site-key.json from the NEXUS_KEY
+// environment variable or the local .nexus-key file (created on first build).
+// Content and installer must be built with the same key.
 const crypto = require('node:crypto');
 
-const SITE_KEY = 'svAab3kDQ9Ta9z3g2ZBkoO0V8xUpGsZyZR625AkrbLk=';
 const CHUNK_SIZE = 4 * 1024 * 1024;
 const FORMAT = 1;
 
-const siteKey = () => Buffer.from(SITE_KEY, 'base64');
+let cached = null;
+const siteKey = () => (cached ||= Buffer.from(require('./site-key.json').key, 'base64'));
 const hmac = (key, msg) => crypto.createHmac('sha256', key).update(msg).digest();
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 

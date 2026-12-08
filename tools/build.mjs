@@ -9,6 +9,13 @@ import { join, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
+{
+  const root0 = join(dirname(fileURLToPath(import.meta.url)), '..');
+  const keyFile = join(root0, '.nexus-key');
+  let key = process.env.NEXUS_KEY || (existsSync(keyFile) && readFileSync(keyFile, 'utf8').trim());
+  if (!key) { key = (await import('node:crypto')).randomBytes(32).toString('base64'); writeFileSync(keyFile, key); console.log('created .nexus-key (keep it private, back it up)'); }
+  writeFileSync(join(root0, 'desktop', 'site-key.json'), JSON.stringify({ key }));
+}
 const nxp = require('../desktop/crypto.cjs');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const GAMES = join(root, 'games');

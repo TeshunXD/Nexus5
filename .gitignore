@@ -4,3 +4,5 @@ content/
 app/vendor/
 .DS_Store
 *.log
+.nexus-key
+desktop/site-key.json

@@ -114,13 +114,7 @@ build/      installer icons
 
 ## About the encryption
 
-Games are encrypted with AES-256-GCM. Keys are wrapped with a site key that only exists inside the app (`desktop/crypto.cjs`, `SITE_KEY`). Replace it with your own random key before you ship: run
-
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
-```
-
-then rebuild both the content and the installer.
+Games are encrypted with AES-256-GCM. Keys are wrapped with a private site key that is never committed. The first `npm run build` creates `.nexus-key`; keep it safe and back it up. GitHub builds read the same key from the `NEXUS_KEY` repository secret. Content you upload and the installer must use the same key.
 
 This stops casual copying: no `.sb3` exists to download, save or find on disk. As with any game, though, the app has to decrypt the game to run it. Someone determined, with debugging tools, could still pull it out of memory.
 
