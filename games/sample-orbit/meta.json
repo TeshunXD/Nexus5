@@ -1,0 +1,16 @@
+{
+  "title": "Nexus Orbit",
+  "developer": "Nexus Studios",
+  "publisher": "Nexus",
+  "tagline": "A tiny sample game that ships with the launcher.",
+  "description": "Fly the Nexus ship around the orbit and collect as many energy orbs as you can. This is a sample built to test the launcher. Add your own games in the games/ folder and they appear here.",
+  "genres": ["Arcade", "Sample"],
+  "released": "2026-12-08",
+  "color": "#4f8cff",
+  "featured": true,
+  "controls": [
+    ["Arrow keys / Left stick / D-pad", "Fly"],
+    ["Shift + Tab", "Nexus overlay"]
+  ],
+  "player": { "framerate": 60, "width": 480, "height": 360 }
+}

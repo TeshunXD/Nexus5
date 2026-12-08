@@ -1,0 +1,90 @@
+{
+  "name": "nexus-launcher",
+  "productName": "Nexus Launcher",
+  "version": "1.0.0",
+  "description": "Nexus Launcher: a game launcher that streams Scratch games straight into a built-in player.",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "demo": "node tools/make-demo.mjs",
+    "build": "node tools/build.mjs",
+    "start": "node tools/build.mjs && electron .",
+    "icons": "node tools/icons.mjs",
+    "dist": "node tools/build.mjs && electron-builder --win --x64",
+    "release": "node tools/build.mjs && electron-builder --win --x64 --publish always"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "@turbowarp/scaffolding": "0.4.0",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "fflate": "0.8.4"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "author": {
+    "name": "Nexus"
+  },
+  "homepage": "https://nexusbox.pages.dev",
+  "build": {
+    "appId": "com.nexus.launcher",
+    "productName": "Nexus Launcher",
+    "copyright": "Copyright \u00a9 2026 Nexus",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/**",
+      "app/**",
+      "package.json",
+      "!**/*.map"
+    ],
+    "extraResources": [
+      {
+        "from": "content",
+        "to": "content",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "NexusLauncherSetup-${version}.${ext}",
+      "legalTrademarks": "Nexus"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Nexus Launcher",
+      "uninstallDisplayName": "Nexus Launcher",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "TeshunXD",
+        "repo": "Nexus5"
+      }
+    ]
+  }
+}

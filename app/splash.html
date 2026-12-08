@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' nexus:; style-src 'self' nexus: 'unsafe-inline'; script-src 'self' nexus:">
+<title>Nexus Launcher</title>
+<link rel="stylesheet" href="css/base.css">
+<style>
+  body { display: grid; place-items: center; -webkit-app-region: drag; background: radial-gradient(70% 90% at 50% 0%, #142454 0%, #07090f 70%); }
+  .wrap { text-align: center; animation: fadeIn .5s ease; }
+  .logo { width: 84px; height: 84px; margin: 0 auto 18px; border-radius: 20px; box-shadow: 0 20px 60px -10px rgba(59, 123, 255, .55); animation: pulse 2.4s ease-in-out infinite; }
+  h1 { font-size: 22px; font-weight: 800; letter-spacing: .38em; margin-left: .38em; }
+  h1 em { font-style: normal; color: var(--accent2); }
+  .status { margin-top: 26px; color: var(--txt2); font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 18px; }
+  .spinner { width: 14px; height: 14px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; overflow: hidden; }
+  .bar i { position: absolute; height: 100%; width: 40%; background: linear-gradient(90deg, transparent, var(--accent), transparent); animation: slide 1.3s ease-in-out infinite; }
+  .ver { position: fixed; right: 14px; bottom: 10px; font-size: 10.5px; color: var(--txt3); }
+  @keyframes slide { from { left: -40%; } to { left: 100%; } }
+  @keyframes pulse { 50% { box-shadow: 0 20px 70px -6px rgba(59, 123, 255, .8); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="assets/logo.svg" alt="">
+  <h1>NEXUS</h1>
+  <div class="status"><span class="spinner"></span><span id="s">Starting…</span></div>
+</div>
+<div class="ver" id="v"></div>
+<div class="bar"><i></i></div>
+<script src="js/splash.js"></script>
+</body>
+</html>

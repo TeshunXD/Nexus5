@@ -1,0 +1,68 @@
+@font-face { font-family: 'Inter'; src: url(../vendor/inter.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
+
+:root {
+  --bg: #0a0c11;
+  --bg2: #0f1219;
+  --panel: #141822;
+  --panel2: #1a1f2b;
+  --panel3: #222837;
+  --line: rgba(255, 255, 255, .07);
+  --line2: rgba(255, 255, 255, .12);
+  --txt: #eef1f7;
+  --txt2: #a3abbd;
+  --txt3: #6b7387;
+  --accent: #3b7bff;
+  --accent2: #5b93ff;
+  --accent-glow: rgba(59, 123, 255, .45);
+  --ok: #37d67a;
+  --warn: #ffb547;
+  --bad: #ff5468;
+  --r: 10px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --titlebar: 44px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--txt); font: 14px/1.45 Inter, 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; user-select: none; cursor: default; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input { font: inherit; color: inherit; }
+img { display: block; -webkit-user-drag: none; }
+a { color: var(--accent2); text-decoration: none; }
+svg.i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .1); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(255, 255, 255, .2); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+
+/* window controls shared by launcher and player */
+.drag { -webkit-app-region: drag; }
+.nodrag, .drag button, .drag input { -webkit-app-region: no-drag; }
+.winctl { display: flex; height: 100%; margin-left: 8px; }
+.winctl button { width: 46px; height: 100%; display: grid; place-items: center; color: var(--txt2); transition: background .12s, color .12s; }
+.winctl button:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.winctl button.close:hover { background: #e81123; color: #fff; }
+.winctl svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 1.2; fill: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 18px; border-radius: 8px; font-weight: 600; background: var(--panel3); transition: background .15s, transform .15s, box-shadow .15s; white-space: nowrap; }
+.btn:hover { background: #2b3243; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: linear-gradient(180deg, #4d89ff, #2f6bff); box-shadow: 0 6px 20px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, .2); }
+.btn.primary:hover { background: linear-gradient(180deg, #5e95ff, #3b77ff); box-shadow: 0 8px 26px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.btn.ghost { background: rgba(255, 255, 255, .06); backdrop-filter: blur(10px); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+.btn.danger:hover { background: var(--bad); }
+.btn.icon { width: 38px; padding: 0; }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+
+.toast-wrap { position: fixed; right: 20px; bottom: 54px; display: flex; flex-direction: column; gap: 10px; z-index: 1000; pointer-events: none; }
+.toast { display: flex; align-items: center; gap: 12px; min-width: 280px; max-width: 380px; padding: 12px 16px; border-radius: 10px; background: rgba(30, 35, 48, .96); border: 1px solid var(--line2); box-shadow: 0 18px 40px -10px rgba(0, 0, 0, .6); animation: toastIn .35s var(--ease); pointer-events: auto; }
+.toast.out { animation: toastOut .3s ease forwards; }
+.toast b { display: block; font-weight: 600; }
+.toast span { color: var(--txt2); font-size: 12.5px; }
+.toast svg.i { color: var(--accent2); width: 22px; height: 22px; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes toastOut { to { opacity: 0; transform: translateX(30px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fadeIn { from { opacity: 0; } }
+.spinner { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .2); border-top-color: #fff; animation: spin .8s linear infinite; }

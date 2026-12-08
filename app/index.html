@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' nexus:; script-src 'self' nexus:; style-src 'self' nexus: 'unsafe-inline'; img-src nexus: https: http: data: blob:; font-src nexus: data:">
+<title>Nexus Launcher</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body>
+<div id="app">
+  <header class="titlebar drag">
+    <div class="brand"><img src="assets/logo.svg" alt=""><span class="word">NEXUS</span></div>
+    <div class="histnav">
+      <button id="nav-back" title="Back"></button>
+      <button id="nav-fwd" title="Forward"></button>
+    </div>
+    <nav class="tabs">
+      <button data-tab="store">STORE</button>
+      <button data-tab="library">LIBRARY</button>
+    </nav>
+    <div class="tb-spacer"></div>
+    <label class="search" id="global-search"><span class="sicon"></span><input placeholder="Search games" spellcheck="false"></label>
+    <button class="update-pill" id="update-pill"></button>
+    <button class="tb-btn" id="tb-settings" title="Settings"></button>
+    <button class="profile" id="tb-profile"><span class="avatar" id="avatar"></span><span class="who"><b id="pname"></b><span>Online</span></span></button>
+    <div id="winctl"></div>
+  </header>
+  <main id="main"></main>
+  <footer class="footer" id="footer"></footer>
+</div>
+<script type="module" src="js/launcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+content/
+app/vendor/
+.DS_Store
+*.log

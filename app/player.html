@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' nexus:; script-src 'self' nexus: 'unsafe-eval'; style-src 'self' nexus: 'unsafe-inline'; img-src nexus: https: http: data: blob:; media-src nexus: data: blob:; font-src nexus: data:; connect-src nexus: data: blob:; worker-src blob: data:">
+<title>Nexus Player</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+<header class="ptitle drag" id="ptitle">
+  <img src="assets/logo.svg" alt=""><span id="gtitle">Nexus Player</span>
+  <span class="hint">Shift+Tab: Nexus overlay</span>
+  <div class="spacer"></div>
+  <button class="pbtn" id="fs-btn" title="Fullscreen (F11)"></button>
+  <div id="winctl"></div>
+</header>
+<div id="stage-wrap"><div id="stage"></div></div>
+
+<section id="loading">
+  <div class="lbg" id="lbg"></div>
+  <div class="lcard">
+    <img class="lcover" id="lcover" alt="">
+    <div class="linfo">
+      <div class="lkicker">Nexus Player</div>
+      <h1 id="ltitle">Loading…</h1>
+      <div class="ldev" id="ldev"></div>
+      <div class="lprog"><i id="lbar"></i></div>
+      <div class="lstat"><span id="lstate">Connecting…</span><span id="lnum"></span></div>
+    </div>
+  </div>
+  <div class="ltip" id="ltip"></div>
+</section>
+
+<section id="overlay" hidden>
+  <div class="ov-panel">
+    <div class="ov-head"><img id="ov-cover" alt=""><div><div class="lkicker">Now playing</div><h2 id="ov-title"></h2><span id="ov-time"></span></div></div>
+    <div class="ov-actions">
+      <button data-ov="resume" class="btn primary"></button>
+      <button data-ov="restart" class="btn"></button>
+      <button data-ov="fullscreen" class="btn"></button>
+      <button data-ov="exit" class="btn danger"></button>
+    </div>
+    <div class="ov-controls" id="ov-controls"></div>
+  </div>
+  <div class="ov-foot"><span id="ov-clock"></span><span>Press <kbd>Shift</kbd>+<kbd>Tab</kbd> or <kbd>Start</kbd> to return</span></div>
+</section>
+
+<div id="fps" hidden></div>
+<section id="error" hidden><div><h2>Couldn’t start this game</h2><p id="err-msg"></p><button class="btn primary" id="err-close">Close</button></div></section>
+<script src="vendor/scaffolding.js"></script>
+<script type="module" src="js/player.js"></script>
+</body>
+</html>
